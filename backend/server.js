@@ -27,6 +27,14 @@ app.post("/api/courses", async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 });
+app.delete("/api/courses/:id", async (req, res) => {
+  try {
+    await Course.findByIdAndDelete(req.params.id);
+    res.json({ message: "Course deleted" });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
 
 mongoose
   .connect(process.env.MONGO_URI)
