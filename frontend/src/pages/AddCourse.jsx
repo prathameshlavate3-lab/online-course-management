@@ -18,8 +18,8 @@ export default function AddCourse() {
         lessons: Number(lessons),
       });
       navigate("/courses");
-    } catch {
-      setError("Could not save the course");
+    } catch (err) {
+      setError(err.response?.data?.message || "Server not reachable");
     }
   }
 

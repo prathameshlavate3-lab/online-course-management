@@ -3,13 +3,16 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const Course = require("./models/Course");
+const requireAdmin = require("./middleware/requireAdmin");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", require("./routes/auth"));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
+// Anyone can see courses
 app.get("/api/courses", async (req, res) => {
   try {
     res.json(await Course.find());
@@ -18,7 +21,8 @@ app.get("/api/courses", async (req, res) => {
   }
 });
 
-app.post("/api/courses", async (req, res) => {
+// Only admin can add
+app.post("/api/courses", requireAdmin, async (req, res) => {
   try {
     const { title, category, lessons } = req.body;
     const course = await Course.create({ title, category, lessons });
@@ -27,7 +31,9 @@ app.post("/api/courses", async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 });
-app.delete("/api/courses/:id", async (req, res) => {
+
+// Only admin can delete
+app.delete("/api/courses/:id", requireAdmin, async (req, res) => {
   try {
     await Course.findByIdAndDelete(req.params.id);
     res.json({ message: "Course deleted" });

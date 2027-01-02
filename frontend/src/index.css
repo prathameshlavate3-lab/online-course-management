@@ -10,3 +10,5 @@ input, select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
 .card { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px #0001; }
 .thumb { height: 110px; border-radius: 8px; background: #e0e7ff; display: grid; place-items: center; }
 a.card { color: inherit; text-decoration: none; }
+.form { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
+.form button { padding: 10px; border: none; border-radius: 8px; background: #4f46e5; color: white; cursor: pointer; }
