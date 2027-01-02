@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 
 export default function App() {
   const [user, setUser] = useState(localStorage.getItem("name"));
+  const isAdmin = user && localStorage.getItem("role") === "admin";
 
   function logout() {
     localStorage.clear();
@@ -22,7 +23,7 @@ export default function App() {
           <h2>EduManage</h2>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/courses">Courses</NavLink>
-          <NavLink to="/add">Add Course</NavLink>
+          {isAdmin && <NavLink to="/add">Add Course</NavLink>}
           {user ? (
             <>
               <p>Hello, {user}</p>

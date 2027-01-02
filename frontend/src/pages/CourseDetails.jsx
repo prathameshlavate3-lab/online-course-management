@@ -7,14 +7,15 @@ export default function CourseDetails() {
   const navigate = useNavigate();
   const { courses, loading, error } = useCourses();
   const course = courses.find((c) => c._id === id);
+  const isAdmin = localStorage.getItem("role") === "admin";
 
   async function handleDelete() {
     if (!window.confirm("Delete this course?")) return;
     try {
       await axios.delete(`http://localhost:5000/api/courses/${id}`);
       navigate("/courses");
-    } catch {
-      alert("Could not delete the course");
+    } catch (err) {
+      alert(err.response?.data?.message || "Server not reachable");
     }
   }
 
@@ -28,7 +29,7 @@ export default function CourseDetails() {
       <h1>{course.title}</h1>
       <p>Category: {course.category}</p>
       <p>{course.lessons} lessons</p>
-      <button onClick={handleDelete}>Delete course</button>
+      {isAdmin && <button onClick={handleDelete}>Delete course</button>}
     </>
   );
 }
